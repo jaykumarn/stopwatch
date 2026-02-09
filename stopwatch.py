@@ -1,5 +1,5 @@
 import tkinter as Tkinter
-from datetime import datetime
+from datetime import timedelta
 counter = 0
 running = False
 
@@ -12,9 +12,7 @@ def counter_label(label):
             if counter == 0:
                 display = 'Ready!'
             else:
-                tt = datetime.utcfromtimestamp(counter)
-                string = tt.strftime('%H:%M:%S')
-                display = string
+                display = str(timedelta(seconds=counter))
 	
             label['text'] = display
 	
