@@ -1,31 +1,29 @@
 import tkinter as Tkinter
-from datetime import timedelta
-counter = 0
+counter = 0  # Counter in milliseconds
 running = False
+
+
+def format_time(ms):
+    """Format milliseconds as HH:MM:SS.mm"""
+    hours, remainder = divmod(ms, 3600000)
+    minutes, remainder = divmod(remainder, 60000)
+    seconds, milliseconds = divmod(remainder, 1000)
+    return f'{hours:02d}:{minutes:02d}:{seconds:02d}.{milliseconds // 10:02d}'
 
 
 def counter_label(label):
     def count():
         if running:
             global counter
-			# To manage the intial delay. 
             if counter == 0:
                 display = 'Ready!'
             else:
-                display = str(timedelta(seconds=counter))
-	
+                display = format_time(counter)
+
             label['text'] = display
-	
-			# label.after(arg1, arg2) delays by 
-			# first argument given in milliseconds 
-			# and then calls the function given as second argument. 
-			# Generally like here we need to call the 
-			# function in which it is present repeatedly. 
-			# Delays by 1000ms=1 seconds and call count again. 
-            label.after(1000, count)
-            counter += 1
-	
-	# Triggering the start of the counter. 
+            label.after(10, count)  # Update every 10ms
+            counter += 10
+
     count()
 	
 
@@ -50,15 +48,11 @@ def Stop():
 
 # Reset function of the stopwatch 
 def Reset(label):
-	global counter
-	counter = 0
-	# If reset is pressed after pressing stop. 
-	if not running:
-		reset['state'] = 'disabled'
-		label['text'] = '00:00:00'
-	# If reset is pressed while the stopwatch is running. 
-	else:
-		label['text'] = '00:00:00'
+    global counter
+    counter = 0
+    if not running:
+        reset['state'] = 'disabled'
+    label['text'] = '00:00:00.00'
 
 
 root = Tkinter.Tk()
